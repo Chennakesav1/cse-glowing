@@ -1,0 +1,127 @@
+/* --- SKILLS SECTION (NO TILT) --- */
+
+.skills-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    max-width: 1200px;
+    padding: 20px;
+}
+
+/* The Card - Removed 'perspective' and 'transform-style' */
+.skill-card-tech {
+    position: relative;
+    width: 260px;
+    height: 340px;
+    background: rgba(10, 10, 10, 0.9);
+    border: 1px solid #333;
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease; /* Smooth simple transition */
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.8);
+    overflow: hidden;
+}
+
+/* Neon Bar on Top */
+.skill-card-tech::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; height: 3px;
+    background: var(--neon-green);
+    box-shadow: 0 0 15px var(--neon-green);
+    transform: scaleX(0);
+    transition: 0.4s;
+    transform-origin: left;
+}
+.skill-card-tech:hover::before { transform: scaleX(1); }
+
+/* Icon Wrapper */
+.icon-container {
+    transition: 0.4s ease;
+    transform: translateY(20px); /* Start slightly lower */
+}
+
+.skill-card-tech i {
+    font-size: 4rem;
+    color: #666;
+    transition: 0.4s;
+}
+
+.skill-card-tech h3 {
+    font-size: 1.5rem;
+    color: white;
+    font-family: 'Share Tech Mono', monospace;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-top: 15px;
+}
+
+/* Details Box (Hidden by default) */
+.skill-detail-box {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 20px;
+    background: linear-gradient(to top, #000 80%, transparent); /* Dark bg for readability */
+    opacity: 0;
+    transform: translateY(50px); /* Pushed down */
+    transition: 0.4s ease;
+}
+
+.skill-detail-box p {
+    font-size: 0.85rem;
+    color: #ccc;
+    margin-bottom: 15px;
+    line-height: 1.4;
+    border-top: 1px solid #333;
+    padding-top: 10px;
+}
+
+/* Button */
+.more-btn {
+    display: inline-block;
+    padding: 8px 20px;
+    background: transparent;
+    border: 1px solid var(--neon-blue);
+    color: var(--neon-blue);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.9rem;
+    text-decoration: none;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.more-btn:hover {
+    background: var(--neon-blue);
+    color: #000;
+    box-shadow: 0 0 15px var(--neon-blue);
+}
+
+/* --- HOVER ANIMATION (LIFT ONLY) --- */
+
+.skill-card-tech:hover {
+    border-color: var(--neon-green);
+    box-shadow: 0 15px 40px rgba(0, 255, 65, 0.15);
+    transform: translateY(-10px); /* LIFTS STRAIGHT UP - NO TILT */
+}
+
+.skill-card-tech:hover .icon-container {
+    transform: translateY(-60px) scale(0.9); /* Moves icon up */
+}
+
+.skill-card-tech:hover i {
+    color: var(--neon-green);
+    text-shadow: 0 0 20px var(--neon-green);
+}
+
+.skill-card-tech:hover .skill-detail-box {
+    opacity: 1;
+    transform: translateY(0); /* Slides details up */
+}
